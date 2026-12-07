@@ -22,6 +22,7 @@ public struct ListWindowsCmdArgs: CmdArgs {
             "--format": formatParser(\._format, for: .window),
             "--count": trueBoolFlag(\.outputOnlyCount),
             "--json": trueBoolFlag(\.json),
+            "--tree-order": trueBoolFlag(\.treeOrder),
         ],
         posArgs: [],
         conflictingOptions: [
@@ -38,6 +39,8 @@ public struct ListWindowsCmdArgs: CmdArgs {
     public var _format: [InterToken<InterVar>] = []
     public var outputOnlyCount: Bool = false
     public var json: Bool = false
+    /// List windows as they sit in the layout (left to right, top to bottom), workspace by workspace, instead of by app name
+    public var treeOrder: Bool = false
 
     public struct FilteringOptions: ConvenienceMutable, Equatable, Sendable {
         public var monitors: [MonitorId] = []

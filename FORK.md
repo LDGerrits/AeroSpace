@@ -30,6 +30,9 @@ Not tied to the option:
   Super + right-drag: right and down make it wider and taller. It is an event tap, so the right click doesn't reach the
   app; other modifier combinations, Caps included, are left alone (`resizeWithRightMouse.swift`). Floating windows
   aren't resized.
+- `aerospace list-windows --tree-order` lists windows as they sit in the layout (tiled windows left to right and top
+  to bottom, then floating ones), workspace by workspace, instead of sorted by app name. The status bar uses it so the
+  app icons of a workspace keep the order of the screen (`ListWindowsCommand.swift`).
 - It builds with the Swift 6.2 of the Xcode command line tools: one upstream `defer` that calls an async function
   (Swift 6.3) is written out (`MacWindow.swift`).
 

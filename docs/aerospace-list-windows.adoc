@@ -65,6 +65,8 @@ Incompatible with `--format`
 Can be used in combination with `--format` to specify which data to include into the json.
 Incompatible with `--count`
 
+--tree-order:: List the windows in the order they sit in the layout (left to right, top to bottom), workspace by workspace, instead of sorted by app name. A fork addition, used by the status bar.
+
 // =========================================================== Output Format
 include::util/conditional-output-format-header.adoc[]
 

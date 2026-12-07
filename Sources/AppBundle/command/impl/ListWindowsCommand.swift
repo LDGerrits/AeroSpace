@@ -31,7 +31,13 @@ struct ListWindowsCommand: Command {
                 if monitors.isEmpty { return .fail }
                 workspaces = workspaces.filter { monitors.contains($0.workspaceMonitor.rect.topLeftCorner) }
             }
-            windows = workspaces.flatMap(\.allLeafWindowsRecursive)
+            if args.treeOrder {
+                // Tiled windows as they sit on screen, then the floating ones
+                windows = workspaces.sorted { $0.name < $1.name }
+                    .flatMap { $0.rootTilingContainer.allLeafWindowsRecursive + $0.floatingWindowsContainer.allLeafWindowsRecursive }
+            } else {
+                windows = workspaces.flatMap(\.allLeafWindowsRecursive)
+            }
             if let pid = args.filteringOptions.pidFilter {
                 windows = windows.filter { $0.app.pid == pid }
             }
@@ -49,7 +55,9 @@ struct ListWindowsCommand: Command {
                 _list.append(window)
             }
             _list = _list.filter { $0.window.isBound }
-            _list = _list.sortedBy([{ $0.window.app.name ?? "" }, { $0.title ?? "" }])
+            if !args.treeOrder {
+                _list = _list.sortedBy([{ $0.window.app.name ?? "" }, { $0.title ?? "" }])
+            }
 
             let list = _list.map { AeroObj.window($0) }
             if args.json {
