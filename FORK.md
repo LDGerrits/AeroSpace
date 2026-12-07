@@ -26,6 +26,10 @@ Not tied to the option:
 - A window that is put back into the tree while it is still minimized, fullscreen or hidden (restoring the closed
   windows cache does that) is taken out again. Upstream left it there, as an empty gap in the layout, until it was
   unminimized (`normalizeLayoutReason.swift`).
+- Holding Cmd+Ctrl and dragging with the right mouse button resizes the tiled window under the cursor, like Hyprland's
+  Super + right-drag: right and down make it wider and taller. It is an event tap, so the right click doesn't reach the
+  app; other modifier combinations, Caps included, are left alone (`resizeWithRightMouse.swift`). Floating windows
+  aren't resized.
 - It builds with the Swift 6.2 of the Xcode command line tools: one upstream `defer` that calls an async function
   (Swift 6.3) is written out (`MacWindow.swift`).
 
